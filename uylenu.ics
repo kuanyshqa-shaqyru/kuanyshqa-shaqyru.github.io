@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//kuanyshqa.shaqyru//kk
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uylenu@kuanyshqa.shaqyru
+DTSTAMP:20261204T205454Z
+DTSTART:20270619T130000Z
+DTEND:20270619T180000Z
+SUMMARY:Ержан & Айгерім — Үйлену тойы
+LOCATION:«Алтын Сарай» мейрамханасы\, Алматы
+  қ.\, Абай даңғылы\, 10
+URL:https://kuanyshqa-shaqyru.github.io/uylenu.html
+DESCRIPTION:Шақырту: https://kuanyshqa-shaqyru.github.io/uylenu.htm
+ l
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Ертең той!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
