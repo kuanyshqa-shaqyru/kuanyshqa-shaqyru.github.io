@@ -390,7 +390,8 @@ const INVITE = {
   if (!INVITE.note) document.querySelectorAll("[data-note]").forEach((el) => el.remove());
   $("invText").innerHTML = INVITE.text;   // owner-written text, may contain <b>
   if (INVITE.photo) document.documentElement.style.setProperty("--photo", `url("${INVITE.photo}")`);
-  document.querySelectorAll("[data-map]").forEach((a) => a.href = INVITE.mapUrl);
+  // no map link (a village 2GIS doesn't cover, say): the map button is left out
+  document.querySelectorAll("[data-map]").forEach((a) => { if (INVITE.mapUrl) a.href = INVITE.mapUrl; else a.remove(); });
   if (INVITE.program && INVITE.program.length) {
     $("program").innerHTML = INVITE.program.map(([t, p]) => `<div class="tl"><time>${esc(t)}</time><p>${esc(p)}</p></div>`).join("");
   } else $("programSec").remove();

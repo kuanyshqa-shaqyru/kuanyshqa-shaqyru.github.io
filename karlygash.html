@@ -426,7 +426,8 @@ const INVITE = {
     const src = el.dataset.pic === "main" ? INVITE.photo : COLLAGE[el.dataset.pic];
     if (src) el.style.backgroundImage = `url("${src}")`;
   });
-  document.querySelectorAll("[data-map]").forEach((a) => a.href = INVITE.mapUrl);
+  // no map link (a village 2GIS doesn't cover, say): the map button is left out
+  document.querySelectorAll("[data-map]").forEach((a) => { if (INVITE.mapUrl) a.href = INVITE.mapUrl; else a.remove(); });
   if (INVITE.program && INVITE.program.length) {
     $("program").innerHTML = INVITE.program.map(([t, p], i) => `<div class="tl" style="--i:${i}"><time>${esc(t)}</time><p>${esc(p)}</p></div>`).join("");
   } else $("programSec").remove();
