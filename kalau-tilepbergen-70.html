@@ -187,6 +187,10 @@
     background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
   .ad-ig svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; }
   .ad small { display: block; margin-top: 10px; font: 500 11px var(--sans, "Inter", -apple-system, Arial, sans-serif); letter-spacing: .14em; opacity: .6; }
+  /* this jubilee: a larger "70 жас мерейтойы" and "Әкелеріміз" above the names */
+  .eyebrow.big { font-size: 17px; letter-spacing: .2em; color: var(--gold); }
+  .fathers { font: italic 400 clamp(26px, 8vw, 36px)/1 var(--serif); color: var(--gold); margin-bottom: 10px; }
+  .hero .fathers { margin: 0 0 6px; }
   /* iPhone underlines names, dates and places it recognises; keep the design's own text */
   a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; pointer-events: none; }
 </style>
@@ -194,8 +198,9 @@
 <body class="locked">
 
 <div class="cover" id="cover">
-  <div class="eyebrow">Сіз шақырылдыңыз</div>
+  <div class="eyebrow big" data-f="kind"></div>
   <div>
+    <div class="fathers">Әкелеріміз</div>
     <div class="names"><span data-f="name1"></span><span class="amp" data-pair>&amp;</span><span data-f="name2" data-pair></span></div>
     <div class="date" data-f="dots"></div>
   </div>
@@ -203,7 +208,7 @@
 </div>
 
 <header class="hero">
-  <div class="top"><span class="eyebrow" data-f="kind"></span><span class="eyebrow" data-f="year"></span></div>
+  <div class="top"><span class="eyebrow big" data-f="kind"></span><span class="eyebrow" data-f="year"></span></div>
   <!-- шаңырақ seen from below, drawn in thin gold lines -->
   <svg class="shanyrak" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#D8B97A">
     <path stroke-width=".5" opacity=".55" d="M154.0 100.0L197.0 100.0M153.5 107.0L196.2 112.7M152.2 114.0L193.7 125.1M149.9 120.7L189.6 137.1M146.8 127.0L184.0 148.5M142.8 132.9L177.0 159.0M138.2 138.2L168.6 168.6M132.9 142.8L159.0 177.0M127.0 146.8L148.5 184.0M120.7 149.9L137.1 189.6M114.0 152.2L125.1 193.7M107.0 153.5L112.7 196.2M100.0 154.0L100.0 197.0M93.0 153.5L87.3 196.2M86.0 152.2L74.9 193.7M79.3 149.9L62.9 189.6M73.0 146.8L51.5 184.0M67.1 142.8L41.0 177.0M61.8 138.2L31.4 168.6M57.2 132.9L23.0 159.0M53.2 127.0L16.0 148.5M50.1 120.7L10.4 137.1M47.8 114.0L6.3 125.1M46.5 107.0L3.8 112.7M46.0 100.0L3.0 100.0M46.5 93.0L3.8 87.3M47.8 86.0L6.3 74.9M50.1 79.3L10.4 62.9M53.2 73.0L16.0 51.5M57.2 67.1L23.0 41.0M61.8 61.8L31.4 31.4M67.1 57.2L41.0 23.0M73.0 53.2L51.5 16.0M79.3 50.1L62.9 10.4M86.0 47.8L74.9 6.3M93.0 46.5L87.3 3.8M100.0 46.0L100.0 3.0M107.0 46.5L112.7 3.8M114.0 47.8L125.1 6.3M120.7 50.1L137.1 10.4M127.0 53.2L148.5 16.0M132.9 57.2L159.0 23.0M138.2 61.8L168.6 31.4M142.8 67.1L177.0 41.0M146.8 73.0L184.0 51.5M149.9 79.3L189.6 62.9M152.2 86.0L193.7 74.9M153.5 93.0L196.2 87.3"/>
@@ -219,6 +224,7 @@
     <text><textPath href="#circ" textLength="488" lengthAdjust="spacing" data-f="badge"></textPath></text>
     <text class="c" x="100" y="111" text-anchor="middle">✦</text>
   </svg>
+  <div class="fathers reveal">Әкелеріміз</div>
   <h1 class="names reveal"><span data-f="name1"></span><span class="amp" data-pair>&amp;</span><span data-f="name2" data-pair></span></h1>
   <div class="sub reveal"><span data-f="fullDate"></span></div>
 </header>
