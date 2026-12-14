@@ -58,7 +58,7 @@
   .hero > * { position: relative; z-index: 1; }
   .hero .top { position: absolute; top: calc(26px + env(safe-area-inset-top)); left: 22px; right: 22px; display: flex; justify-content: space-between; }
   .hero .names { font: 400 clamp(68px, 22vw, 128px)/.86 var(--serif); color: var(--cream); letter-spacing: -.02em; margin: 0; }
-  .hero .names span { display: block; }
+  .hero .names span { display: block; white-space: nowrap; }
   .hero .names .amp { font-size: .55em; margin: 8px 0 4px 6px; }
   .hero .sub { margin-top: 22px; display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 14px; }
   .hero .sub::before { content: ""; width: 38px; height: 1px; background: var(--gold); }
@@ -383,6 +383,12 @@ const INVITE = {
   document.title = `${plain} — ${INVITE.kind}`;
   document.querySelectorAll("[data-f]").forEach((el) => { el.textContent = F[el.dataset.f] ?? ""; });
   if (!INVITE.name2) document.querySelectorAll("[data-pair]").forEach((el) => el.remove());
+  // long names: shrink the hero names until the longest one fits on its line
+  const fitNames = () => {
+    const h = document.querySelector(".hero .names"); h.style.fontSize = "";
+    for (let px = parseFloat(getComputedStyle(h).fontSize); px > 30 && [...h.children].some((c) => c.scrollWidth > h.clientWidth); px -= 2) h.style.fontSize = px + "px";
+  };
+  fitNames(); if (document.fonts) document.fonts.ready.then(fitNames);
   if (!INVITE.note) document.querySelectorAll("[data-note]").forEach((el) => el.remove());
   $("invText").innerHTML = INVITE.text;   // owner-written text, may contain <b>
   if (INVITE.photo) {
