@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <meta name="theme-color" content="#FAF4EC">
 <title>Беташарға шақыру</title>
 <meta property="og:title" content="Тойға шақыру">
@@ -205,6 +206,8 @@
     background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
   .ad-ig svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; }
   .ad small { display: block; margin-top: 10px; font: 500 11px var(--sans, "Inter", -apple-system, Arial, sans-serif); letter-spacing: .14em; opacity: .6; }
+  /* iPhone underlines names, dates and places it recognises; keep the design's own text */
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; pointer-events: none; }
 </style>
 </head>
 <body class="locked">

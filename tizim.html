@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0F3B33">
 <title>Қонақтар тізімі</title>
@@ -45,6 +46,8 @@
   .pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.no { background: var(--no-bg); color: var(--no); }
   .empty { padding: 40px 16px; text-align: center; color: var(--muted); }
   .note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 14px; }
+  /* iPhone underlines names, dates and places it recognises; keep the design's own text */
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; pointer-events: none; }
 </style>
 </head>
 <body>

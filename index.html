@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <title>Электронды шақырту — дизайндар мен бағалар</title>
 <meta property="og:title" content="Тойға электронды шақырту 💌">
 <meta property="og:description" content="10 дизайн, қонақтар бір басумен растайды. Ашылу акциясы — 5 000 ₸-ден.">
@@ -72,6 +73,8 @@
     padding: 0; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
   .float-wa svg { width: 30px; height: 30px; }
   [data-wa][hidden] { display: none !important; }
+  /* iPhone underlines names, dates and places it recognises; keep the design's own text */
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; pointer-events: none; }
 </style>
 </head>
 <body>
